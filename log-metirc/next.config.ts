@@ -1,7 +1,7 @@
 /*
  * @Description: 
  * @Date: 2025-03-03 22:39:44
- * @LastEditTime: 2025-07-24 17:26:51
+ * @LastEditTime: 2026-12-23 02:03:02
  */
 import type { NextConfig } from "next";
 import { Pool } from 'pg';
@@ -40,6 +40,22 @@ const nextConfig: NextConfig = {
   // 新增路由排除配置
   skipTrailingSlashRedirect: true,
   skipMiddlewareUrlNormalize: true,
+
+  // 新增反向代理机制
+  async rewrites() {
+  const baseUrl = process.env.METRICPULSE_CORE_URL;
+
+  if (!baseUrl) {
+    throw new Error("后端服务地址未配置");
+  }
+
+  return [
+    {
+      source: "/api/core/:path*",
+      destination: `${baseUrl}/api/v1/:path*`,
+    }
+  ];
+},
 };
 
 export default nextConfig;

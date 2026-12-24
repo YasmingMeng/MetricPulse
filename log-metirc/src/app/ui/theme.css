@@ -1,0 +1,30 @@
+@theme {
+  /* 品牌颜色 */
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #eff6ff;
+  --color-primary-foreground: #ffffff;
+  /* 辅助颜色 */
+  --color-secondary: #7c3aed;
+  /* 状态颜色 */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-danger-light: #fef2f2;
+  --color-danger-border: #fecaca;
+  /* 背景颜色 */
+  --color-page: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  /* 文字颜色 */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  /* 边框颜色 */
+  --color-border: #e2e8f0;
+  /* 圆角 */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  /* 阴影 */
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.05);
+}

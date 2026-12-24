@@ -1,0 +1,53 @@
+.analysis {
+  --color-surface: #363534;
+  --color-surface-muted: #41403f;
+  --color-border: #4b4a49;
+  --color-text-primary: #fff;
+  --color-text-secondary: #fafafa;
+  --color-text-muted: #bcbab9;
+  --color-danger-light: #492e30;
+  --color-danger-border: #90444b;
+  --color-danger: #ffbaba;
+  --shadow-card: none;
+  color-scheme: dark;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  margin: -1rem;
+  min-height: 100%;
+  padding: clamp(1rem, 2.5vw, 2.5rem);
+  container-type: inline-size;
+  font-family: var(--font-geist-sans), "PingFang SC", sans-serif;
+}
+
+.analysis :global(.mp-card) {
+  padding: clamp(12px, 1.8cqi, 22px);
+}
+
+.analysis :is(button, select) {
+  cursor: pointer;
+}
+
+.analysis :disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.analysis button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.analysis progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #292827;
+}
+
+.analysis progress::-webkit-progress-bar { background: transparent; }
+.analysis progress::-webkit-progress-value { background: #f59e0b; border-radius: inherit; }
+.analysis progress::-moz-progress-bar { background: #f59e0b; border-radius: inherit; }

@@ -1,0 +1,45 @@
+.analysis {
+  margin: -1rem;
+  padding: clamp(1rem, 2.5vw, 2.5rem);
+  min-height: 100%;
+  background: var(--color-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-geist-sans),
+    "PingFang SC", sans-serif;
+
+  container-type: inline-size;
+}
+
+.analysis :global(.mp-card) {
+  padding: clamp(12px, 1.8cqi, 22px);
+}
+
+.analysis :is(button, select) {
+  cursor: pointer;
+}
+
+.analysis :disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.analysis button:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.analysis progress {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 8px;
+  border: none;
+  border-radius: 999px;
+  background: #eeeeed;
+
+  appearance: none;
+}
+
+.analysis progress::-webkit-progress-bar { background: transparent; }
+.analysis progress::-webkit-progress-value {border-radius: inherit;  background: #9ae6b4; }
+.analysis progress::-moz-progress-bar {border-radius: inherit;  background: #9ae6b4; }

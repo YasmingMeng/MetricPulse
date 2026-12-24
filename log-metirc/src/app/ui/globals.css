@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./theme.css";
+@import "./components.css";
 
 @theme {
   --font-sans: var(--font-geist-sans);
@@ -85,17 +87,3 @@ body {
   focus:outline-2 focus:-outline-offset-2 focus:outline-blue-400 hover:outline-blue-300 
   sm:text-sm/6 !bg-white/20 !backdrop-blur-sm;
 }
-
-
-/* 
-input {  
-  background-color: darkred; 
-}   */
-
-/* 覆盖自动填充后的样式 */  
-/* 
-input:-webkit-autofill,  
-input:-webkit-autofill:hover,  
-input:-webkit-autofill:focus {  
-background-color: darkred;
-}   */

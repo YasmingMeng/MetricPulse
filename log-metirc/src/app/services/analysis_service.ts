@@ -1,7 +1,7 @@
 /*
  * @Description: 
  * @Date: 2026-12-23 02:19:22
- * @LastEditTime: 2026-12-23 23:42:03
+ * @LastEditTime: 2026-12-23 23:47:53
  */
 import type { FormAnalysisResponse, AnalysisConfigResponse } from "@/app/types/analysis";
 import { request } from "@/lib/http";
@@ -17,7 +17,7 @@ export async function analyzeCsv(
   formData.append("file", csvFile);
   formData.append("chunk_size", chunkSize.toString());
   formData.append("export", isExport.toString());
-  return request<FormAnalysisResponse>("/api/v1/analysis/csv", {
+  return request<FormAnalysisResponse>("/api/core/analysis/csv", {
     method: "POST",
     body: formData,
   });
@@ -26,7 +26,7 @@ export async function analyzeCsv(
 export async function getAnalysisConfig(
   chunkSize: number = 500,
 ): Promise<AnalysisConfigResponse> {
-  return request<AnalysisConfigResponse>(`/api/v1/analysis/config?chunk_size=${chunkSize}`, {
+  return request<AnalysisConfigResponse>(`/api/core/analysis/config?chunk_size=${chunkSize}`, {
     method: "GET",
   });
 }

@@ -26,9 +26,10 @@ function transformMenu(menu: any[]): MenuItem[] {
     }
     // 如果这个主菜单已经被处理过，添加子菜单到主菜单的childrenMenu中
     if(item.sub_id && item.sub_id !== '') {
+      const slug = item.sub_title === 'data-analysis' ? 'analysis' : item.sub_title;
       menuMap.get(mainId)?.childrenMenu?.push({
         name: item.sub_name,
-        href: item.sub_title ? `/dashboard/${item.sub_title}` : '#',
+        href: slug ? `/dashboard/${slug}` : '#',
         current: item.sub_active === true,
       });
     }
@@ -66,7 +67,7 @@ const DashboardLayout: React.FC<{ children: React.ReactNode }> = async ({ childr
     // 如果数据库查询失败，使用硬编码的备用数据
     mainMenu = [
       { name: '数据中心', href: '#', current: false, title: 'data', icon: 'i-heroicons-chart-bar-solid', childrenMenu: [
-        { name: '数据分析', href: '#', current: true },
+        { name: '数据分析', href: '/dashboard/analysis', current: true },
         { name: '数据管理', href: '#', current: false },
       ]},
       { name: '日志中心', href: '#', current: false, title: 'log', icon: 'i-heroicons-document-text-solid', childrenMenu: [
@@ -89,19 +90,19 @@ const DashboardLayout: React.FC<{ children: React.ReactNode }> = async ({ childr
       { name: '帮助中心', href: '#', current: false, title: 'help', icon: 'i-heroicons-question-mark-circle-solid', childrenMenu: [
         { name: '使用文档', href: '#', current: true },
         { name: '常见问题', href: '#', current: false },
-        { name: '反馈建议', href: '#', current: false },
+        { name: '反馈建议', href: '#', current: false }, 
         { name: '联系我们', href: '#', current: false },
       ]},
     ];
   }
 
   return (
-    <div className="flex h-screen flex-row bg-[#f0f2f5]">
-       <div className="flex flex-row">
+    <div className="flex h-dvh flex-col bg-[#f0f2f5] sm:flex-row">
+       <div className="relative flex max-h-40 shrink-0 bg-stone-950 sm:max-h-none">
           <TopNav MainMenu={mainMenu} />
        </div>
-       <div className="flex-1 flex flex-col">
-          <main className="flex-1 p-4">{children}</main>
+       <div className="min-w-0 flex-1 flex flex-col overflow-auto">
+          <main className="flex-1 p-4 text-slate-900">{children}</main>
           {/* <footer className="bg-blue-100 p-4">仪表盘底部信息</footer> */}
         </div>
     </div>

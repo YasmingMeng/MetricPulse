@@ -26,6 +26,14 @@
     @apply text-sm text-text-muted;
   }
 
+  .mp-table-cell {
+    @apply text-sm;
+  }
+  
+  .mp-table-header {
+    @apply text-lg font-semibold text-text-primary;
+  }
+
   /* 主按钮 */
   .mp-btn-primary {
     @apply rounded-control bg-primary

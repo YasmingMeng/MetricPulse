@@ -39,7 +39,7 @@ export default function CsvAnalyzer() {
         </div>
         <div role="status">
           {result && (
-            <span className="flex items-center gap-1 rounded-full bg-green-500/10 px-2.5 py-1 text-xs font-medium text-green-400">
+            <span className="flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success">
               <CheckCircleIcon className="size-4" />分析完成
             </span>
           )}

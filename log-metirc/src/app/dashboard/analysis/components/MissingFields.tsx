@@ -1,9 +1,14 @@
+/*
+ * @Description: 
+ * @Date: 2026-12-24 02:28:35
+ * @LastEditTime: 2026-12-24 20:23:56
+ */
 type Props = { fields: [string, number][]; total?: number };
 
 export default function MissingFields({ fields, total }: Props) {
   return (
     <section className="mp-card">
-      <h2 className="text-xl font-semibold">字段质量分析</h2>
+      <h2 className="mp-page-title">字段质量分析</h2>
       <p className="mp-caption mt-2">各字段缺失记录数及缺失率</p>
       {fields.length === 0 && (
         <p className="mp-caption py-8 text-center">
@@ -18,7 +23,7 @@ export default function MissingFields({ fields, total }: Props) {
               <div className="mb-1.5 flex items-center gap-3 tabular-nums">
                 <span className="mr-auto break-all">{name}</span>
                 <span className="shrink-0">{count} / {total}</span>
-                <span className="w-14 shrink-0 text-right text-amber-500">{+rate.toFixed(2)}%</span>
+                <span className="w-14 shrink-0 text-right text-warning">{+rate.toFixed(2)}%</span>
               </div>
               <progress aria-label={name + " 缺失率"} max={100} value={rate} />
             </li>

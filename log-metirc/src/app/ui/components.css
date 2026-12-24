@@ -10,7 +10,7 @@
     @apply flex justify-between items-center;
   }
   .mp-card-title {
-    @apply text-xl font-semibold text-text-primary;
+    @apply text-lg font-semibold text-text-primary;
   }
   .mp-card-subtitle {
     @apply text-sm text-text-muted;
@@ -18,7 +18,7 @@
 
   /* 页面标题 */
   .mp-page-title {
-    @apply text-2xl font-semibold text-text-primary;
+    @apply text-xl font-semibold text-text-primary;
   }
 
   /* 辅助文字 */

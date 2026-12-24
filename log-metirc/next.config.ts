@@ -35,7 +35,6 @@ const nextConfig: NextConfig = {
   experimental: {
     turbo: {},
     serverComponentsExternalPackages: ['pg'], // 包含 PostgreSQL 驱动
-    optimizeCss: true,
   },
   // 新增路由排除配置
   skipTrailingSlashRedirect: true,

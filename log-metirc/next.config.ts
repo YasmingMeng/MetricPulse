@@ -42,19 +42,17 @@ const nextConfig: NextConfig = {
 
   // 新增反向代理机制
   async rewrites() {
-  const baseUrl = process.env.METRICPULSE_CORE_URL;
+    const baseUrl = process.env.METRICPULSE_CORE_URL?.trim().replace(/\/+$/, "");
+    if (!baseUrl) {
+      console.warn("未配置 METRICPULSE_CORE_URL，分析服务将返回 503");
+      return [];
+    }
 
-  if (!baseUrl) {
-    throw new Error("后端服务地址未配置");
-  }
-
-  return [
-    {
+    return [{
       source: "/api/core/:path*",
       destination: `${baseUrl}/api/v1/:path*`,
-    }
-  ];
-},
+    }];
+  },
 };
 
 export default nextConfig;
